@@ -53,3 +53,7 @@ To have your own trips in the menu every time, create `my-trips/trips.js` in the
 - Routes: [Valhalla](https://valhalla.openstreetmap.de) hosted by FOSSGIS, and [OSRM](https://project-osrm.org)
 - Background map: [OpenFreeMap](https://openfreemap.org), © OpenMapTiles, data from [OpenStreetMap](https://www.openstreetmap.org/copyright)
 - [MapLibre GL JS](https://maplibre.org) and [SheetJS](https://sheetjs.com), included in `vendor/` with their licences
+
+## Licence
+
+[MIT](LICENSE). The libraries in `vendor/` keep their own licences.
