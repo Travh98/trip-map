@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trip map</title>
+<link rel="stylesheet" href="vendor/maplibre-gl.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<aside>
+  <header>
+    <h1>Trip map</h1>
+    <p id="summary"></p>
+    <label class="field">Trip <select id="trip"></select></label>
+    <label class="field">Route by
+      <select id="mode">
+        <option value="shortest">Shortest distance</option>
+        <option value="fastest">Fastest time</option>
+      </select>
+    </label>
+    <button id="upload" type="button">Upload CSV or Excel file</button>
+    <input id="upload-file" type="file" accept=".csv,.tsv,.txt,.xlsx,.xlsm,.xls,.ods" aria-label="CSV or Excel file" hidden>
+    <button id="paste-open" type="button">Paste rows instead</button>
+    <p id="upload-note" role="status" hidden></p>
+    <button id="upload-clear" type="button" hidden>Remove uploaded trips</button>
+    <button id="hide-ui" type="button">Full-screen map</button>
+    <details id="settings">
+      <summary>Map settings</summary>
+      <label class="check"><input type="checkbox" id="show-pins"> Pins</label>
+      <label class="check"><input type="checkbox" id="show-labels"> Pin labels</label>
+      <label class="check"><input type="checkbox" id="show-states"> State boundaries</label>
+      <div class="colors">
+        <label><input type="color" id="color-start"> Route start</label>
+        <label><input type="color" id="color-middle"> Route middle</label>
+        <label><input type="color" id="color-end"> Route end</label>
+        <label><input type="color" id="color-pin"> Pins</label>
+        <label><input type="color" id="color-land"> Land</label>
+        <label><input type="color" id="color-water"> Water</label>
+        <label><input type="color" id="color-states"> State lines</label>
+      </div>
+      <button id="reset" type="button">Reset to defaults</button>
+    </details>
+  </header>
+  <ol id="stops"></ol>
+</aside>
+<main>
+  <div id="map"></div>
+  <p id="status" role="status" hidden></p>
+  <button id="show-ui" type="button" aria-label="Show controls" title="Show controls" hidden><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg></button>
+  <div id="player">
+    <button id="play" disabled>Play</button>
+    <input id="seek" type="range" min="0" max="1000" value="0" aria-label="Trip progress" disabled>
+    <select id="speed" aria-label="Animation speed">
+      <option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="1" selected>1×</option>
+      <option value="2">2×</option><option value="4">4×</option>
+    </select>
+  </div>
+</main>
+<dialog id="paste">
+  <form method="dialog">
+    <h2>Paste rows</h2>
+    <p>Copy the name and coordinates columns from your spreadsheet and paste them here, one stop per row in the order visited.</p>
+    <textarea id="paste-rows" rows="12" spellcheck="false" aria-label="Rows" placeholder="Tampa&#9;27.9590, -82.4488"></textarea>
+    <div class="actions">
+      <button value="cancel">Cancel</button>
+      <button id="paste-apply" class="primary" value="apply">Map these stops</button>
+    </div>
+  </form>
+</dialog>
+<script src="vendor/maplibre-gl.js"></script>
+<script src="example.js"></script>
+<!-- Optional: your own built-in trips. The folder is ignored by git. -->
+<script src="my-trips/trips.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
